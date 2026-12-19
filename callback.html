@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Connected · Ballbringz Studio</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="app_icon.png">
+<style>
+  .box { background: #12121c; border: 1px solid #22222e; border-radius: 12px; padding: 16px; word-break: break-all; font-family: ui-monospace, Consolas, monospace; }
+  button { margin-top: 12px; background: #ff4fa3; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 1rem; cursor: pointer; }
+  .err { color: #ff6b6b; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="app_icon.png" alt="Ballbringz Studio icon">
+    <h1 id="title">Account connected</h1>
+  </header>
+  <p id="msg">Copy the address of this page and paste it into the Ballbringz Studio window on your computer.</p>
+  <div class="box" id="url"></div>
+  <button id="copy" type="button">Copy</button>
+  <p class="muted">This page does not store or send anything. The authorization code only works once and expires after a few minutes.</p>
+</main>
+<script>
+  var params = new URLSearchParams(location.search);
+  var box = document.getElementById('url');
+  box.textContent = location.href;
+  if (params.get('error') || !params.get('code')) {
+    document.getElementById('title').textContent = 'Connection not completed';
+    var m = document.getElementById('msg');
+    m.className = 'err';
+    m.textContent = 'TikTok did not return an authorization code' + (params.get('error_description') ? ': ' + params.get('error_description') : '.') + ' You can close this page and try again.';
+    document.getElementById('copy').style.display = 'none';
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    navigator.clipboard.writeText(location.href).then(function () {
+      document.getElementById('copy').textContent = 'Copied';
+    });
+  });
+</script>
+</body>
+</html>
