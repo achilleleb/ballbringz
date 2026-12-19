@@ -1,0 +1,17 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #07070c;
+  color: #e8e8f0;
+  line-height: 1.6;
+}
+main { max-width: 720px; margin: 0 auto; padding: 48px 24px 64px; }
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
+header img { width: 64px; height: 64px; border-radius: 14px; }
+h1 { font-size: 1.8rem; margin: 0; }
+h2 { font-size: 1.15rem; margin-top: 2rem; color: #ff4fa3; }
+a { color: #4fd8ff; }
+.muted { color: #9a9ab0; font-size: 0.9rem; }
+nav { margin-top: 48px; padding-top: 16px; border-top: 1px solid #22222e; display: flex; gap: 20px; }
